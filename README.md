@@ -114,6 +114,7 @@ proxmox-auto-install-assistant prepare-iso ./proxmox-ve_9.1-1.iso \
 
 mv proxmox-ve_9.1-1-auto-from-iso.iso /srv/Automação_Nested_v2_terraform/proxmox_ve_9/proxmox143/proxmox-ve_9.1-1.iso-auto-proxmox143.iso
 ```
+* Faça o upload das ISOs para o datastore do servidor ESXi.
 
 ## Deploy terraform
 
