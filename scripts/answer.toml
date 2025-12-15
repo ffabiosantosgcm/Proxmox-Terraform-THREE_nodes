@@ -1,0 +1,48 @@
+# answer-base.toml
+
+[global]
+keyboard            = "br-abnt2"
+country             = "br"
+timezone            = "America/Maceio"
+
+fqdn                = "PVE_FQDN_AQUI"
+
+mailto              = "root@lab.local"
+
+# Use APENAS um: root-password OU root-password-hashed
+# Recomendo hash:
+root-password-hashed = "HASH_AQUI"
+# hash pode ser gerado com: mkpasswd -m yescrypt
+
+root-ssh-keys = [
+  "ssh-ed25519 AAAA...chave-do-fabio"
+]
+
+# reboot se der erro ou não
+reboot-on-error = false         # você consegue debugar no console
+reboot-mode     = "reboot"      # ou "power-off"
+
+
+[network]
+# Vamos usar rede estática de mgmt
+source  = "from-answer"
+cidr    = "PVE_MGMT_CIDR_AQUI"  # ex: "10.10.0.11/24"
+gateway = "10.10.0.1"
+dns     = "1.1.1.1"
+
+# Se quiser escolher a placa por MAC, você pode usar filter.*
+# ex: filter.ID_NET_NAME_MAC = "*e43d1afa379a"
+# para lab nested simples, podemos deixar sem filter e usar a NIC ativa
+# ou adicionar isso depois.
+
+
+[disk-setup]
+filesystem = "ext4"
+
+# Vamos mandar instalar sempre no sda (primeiro disco da VM)
+disk-list = ["sda"]
+
+# Exemplos de ajustes em LVM, se quiser:
+# lvm.swapsize = 0
+# lvm.maxvz    = 0
+# lvm.hdsize   = 100
